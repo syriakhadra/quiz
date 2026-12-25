@@ -45,6 +45,7 @@ h1{font-size:1.9rem;line-height:1.3;margin:6px 0 8px}
 .stamp{align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--stamp);background:var(--stampbg);border-radius:6px;padding:1px 8px}
 .stamp-x{color:var(--g);font-size:.8rem}
 .score{font-size:3.2rem;font-weight:800;color:var(--g);line-height:1.1;margin:8px 0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px 18px;text-align:center;margin-bottom:14px}.res p{margin:0}.res .score small{font-size:1.1rem;color:var(--mute)}.rank{font-size:1.6rem;font-weight:800}.res .rmsg{color:var(--mute);margin:2px 0 14px}.sq{display:flex;justify-content:center;gap:4px}.sq span{flex:1;max-width:28px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800}.sq .y{background:var(--gl);color:var(--g)}.sq .n{background:var(--badl);color:var(--bad)}
 .review{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
 .review li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
 .review b{flex:none}
@@ -169,19 +170,22 @@ function answer(v){
   const nx=document.getElementById('nx');nx.onclick=()=>{i++;i<N?show():end()};nx.focus({preventScroll:true})}
 function end(){
   const st=store('sk_stats')||{n:0,best:0};st.n++;st.best=Math.max(st.best,score);store('sk_stats',st);
-  const msg=score>=9?'ممتاز! أنت صديق حقيقي للأشجار.':score>=7?'جميل جداً، معلوماتك قوية.':score>=5?'بداية جيدة، والجولة القادمة أفضل.':'كل جولة تعلّمك شيئاً جديداً عن أرضنا.';
-  app.innerHTML=`<h1 style="text-align:center">نتيجتك</h1>
-  <p class="score" style="text-align:center">${score} من ${N}</p>
-  <p style="text-align:center;margin:0 0 6px;font-weight:700">${msg}</p>
+  const pct=Math.round(score*100/N);
+  const [ic,title,msg]=score>=9?['🌲','غابة','ممتاز! أنت صديق حقيقي للأشجار.']:score>=7?['🌳','سنديانة','معلوماتك قوية وجذورك ثابتة.']:score>=4?['🌱','غرسة','بداية جيدة، وقليل من السقاية يجعلك أقوى.']:['🌰','بذرة','كل غابة بدأت ببذرة، جرّب جولة جديدة.'];
+  app.innerHTML=`<div class="res"><p class="score"><bdi>${score}</bdi> من ${N} <small dir="ltr">${pct}%</small></p>
+  <p class="rank">${ic} ${title}</p><p class="rmsg">${msg}</p>
+  <div class="sq">${answers.map((a,k)=>`<span class="${a.ok?'y':'n'}" role="img" aria-label="السؤال ${k+1}: ${a.ok?'صحيح':'غير صحيح'}">${a.ok?'✓':'✗'}</span>`).join('')}</div></div>
   <ul class="review">${answers.map(a=>`<li><b style="color:${a.ok?'var(--g)':'var(--bad)'}">${a.ok?'✓':'✗'}</b><span>${esc(a.c.q)} <span class="tag">(${a.c.a?'صحيح':'خطأ'})</span></span></li>`).join('')}</ul>
-  <div class="row"><button class="btn p" id="again">جولة جديدة</button><button class="btn s" id="share">شارك نتيجتك</button></div>
+  <div class="row"><button class="btn p" id="share" style="flex-basis:100%">شارك نتيجتك</button><button class="btn o" id="copy" style="flex-basis:130px">نسخ النتيجة</button><button class="btn s" id="again" style="flex-basis:130px">جولة جديدة</button></div>
   <div class="cta"><b>هل تريد أن تزرع معنا؟</b><br>نبني فريق متطوعين لسوريا خضرا. <a href="https://forms.gle/Y8gkvvvAWYb16x1y7" target="_blank" rel="noopener">انضم إلينا</a> · <a href="https://syriakhadra.github.io/map/">افتح خريطة سوريا خضرا</a></div>
   <p class="beta">نسخة تجريبية: المعلومات تنتظر مراجعة خبير زراعي سوري قبل اعتمادها.</p>`;
   document.getElementById('again').onclick=()=>{deck=pick();i=0;score=0;answers=[];show()};
+  const t=`نتيجتي ${score} من ${N} ${ic} «${title}» في اختبار «هل تعلم؟» من @syriakhadra\n${answers.map(a=>a.ok?'🟩':'🟥').join('')}\nجرّب أنت:`;
+  const copy=async()=>{try{await navigator.clipboard.writeText(t+' '+SITE);toast('نُسخت النتيجة، الصقها حيث تريد')}catch(e){toast('تعذّر النسخ')}};
+  document.getElementById('copy').onclick=copy;
   document.getElementById('share').onclick=async()=>{
-    const t=`حصلت على ${score} من ${N} في اختبار «هل تعلم؟» عن أشجار سوريا وزراعتها من @syriakhadra 🌳 جرّب أنت:`;
-    try{if(navigator.share){await navigator.share({title:'هل تعلم؟ سوريا خضرا',text:t,url:SITE});return}
-      await navigator.clipboard.writeText(t+' '+SITE);toast('نُسخ النص، الصقه حيث تريد')}catch(e){toast('لم تتم المشاركة')}};
+    if(!navigator.share)return copy();
+    try{await navigator.share({title:'هل تعلم؟ سوريا خضرا',text:t,url:SITE})}catch(e){if(e.name!=='AbortError')copy()}};
   document.getElementById('again').focus({preventScroll:true})}
 function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)}
 document.addEventListener('keydown',e=>{if(!document.getElementById('card'))return;if(e.key==='ArrowRight')answer(true);if(e.key==='ArrowLeft')answer(false)});
