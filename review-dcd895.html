@@ -46,6 +46,7 @@ h1{font-size:1.9rem;line-height:1.3;margin:6px 0 8px}
 .stamp-x{color:var(--g);font-size:.8rem}
 .score{font-size:3.2rem;font-weight:800;color:var(--g);line-height:1.1;margin:8px 0}
 .res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px 18px;text-align:center;margin-bottom:14px}.res p{margin:0}.res .score small{font-size:1.1rem;color:var(--mute)}.rank{font-size:1.6rem;font-weight:800}.res .rmsg{color:var(--mute);margin:2px 0 14px}.sq{display:flex;justify-content:center;gap:4px}.sq span{flex:1;max-width:28px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800}.sq .y{background:var(--gl);color:var(--g)}.sq .n{background:var(--badl);color:var(--bad)}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;overflow:auto;padding:12px}.sheet{background:var(--bg);color:var(--ink);border-radius:20px;padding:14px;max-width:460px;margin:auto}.shd{display:flex;justify-content:space-between;align-items:center}.x{background:none;border:0;color:var(--ink);font-size:1.4rem;padding:6px 10px;cursor:pointer}.seg{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}.seg span{flex:1}.seg button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:none;color:var(--mute);border-radius:10px;padding:6px 8px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;border-color:var(--g)}.sheet canvas{display:block;margin:0 auto 10px;max-width:100%;max-height:55vh;width:auto;height:auto;border-radius:12px}
 .review{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
 .review li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
 .review b{flex:none}
@@ -168,21 +169,78 @@ function answer(v){
   </div>
   <button class="btn p" id="nx" style="margin-top:16px">${i+1<N?'البطاقة التالية':'اعرف نتيجتك'}</button>`;
   const nx=document.getElementById('nx');nx.onclick=()=>{i++;i<N?show():end()};nx.focus({preventScroll:true})}
+function level(){return score>=9?['🌲','غابة','ممتاز! أنت صديق حقيقي للأشجار.']:score>=7?['🌳','سنديانة','معلوماتك قوية وجذورك ثابتة.']:score>=4?['🌱','غرسة','بداية جيدة، وقليل من السقاية يجعلك أقوى.']:['🌰','بذرة','كل غابة بدأت ببذرة، جرّب جولة جديدة.']}
+function strongest(){const m={};answers.forEach(a=>{const x=m[a.c.c]||(m[a.c.c]=[0,0]);x[1]++;if(a.ok)x[0]++});
+  const l=Object.entries(m).filter(e=>e[1][1]>1&&e[1][0]>0).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]||b[1][0]-a[1][0]);return l[0]}
+function drawCard(cv,story,dark){
+  const W=1080,H=story?1920:1080;cv.width=W;cv.height=H;
+  const x=cv.getContext('2d'),F=getComputedStyle(document.body).fontFamily;
+  const C=dark?{bg:'#111a14',card:'#18241c',ink:'#e8efe6',mute:'#9fb0a3',line:'#2c3b31',g:'#6cbf6c',gl:'#22361f',bad:'#e08a3c',badl:'#3a2614'}
+    :{bg:'#e9eee3',card:'#fffdf8',ink:'#1d2a20',mute:'#5f6e63',line:'#dfe4d8',g:'#2e7d32',gl:'#e2edda',bad:'#b4530f',badl:'#fbe8d8'};
+  const box=(a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
+  const text=(s,a,b,size,c,w,al,dir)=>{x.direction=dir||'rtl';x.textAlign=al||'right';x.fillStyle=c;x.font=`${w||400} ${size}px ${F}`;x.fillText(s,a,b)};
+  const line=b=>{x.fillStyle=C.line;x.fillRect(130,b,820,3)};
+  x.fillStyle=C.bg;x.fillRect(0,0,W,H);
+  box(60,story?170:40,960,story?1580:1000,40,C.card);
+  const [ic,title,msg]=level(),R=950,L=130;
+  const y=story?{head:280,sub:420,score:720,rank:890,msg:970,sq:1060,l1:1350,top:1430,l2:1590,url:1680}
+              :{head:125,sub:205,score:420,rank:540,msg:605,sq:660,l1:780,top:845,l2:930,url:990};
+  text('🌳 سوريا خضرا',R,y.head,48,C.g,800);text('هل تعلم؟',L,y.head,38,C.mute,700,'left');
+  text('نتيجتي في اختبار أشجار سوريا وزراعتها',R,y.sub,40,C.g,700);
+  const big=story?260:170,small=story?90:66;x.font=`800 ${small}px ${F}`;x.direction='ltr';const nw=x.measureText('/'+N).width;
+  text('/'+N,R,y.score,small,C.mute,800,'right','ltr');
+  text(String(score),R-nw-10,y.score,big,C.ink,800,'right','ltr');
+  text(Math.round(score*100/N)+'%',L,y.score,story?56:44,C.g,800,'left','ltr');
+  text(`${ic} ${title}`,R,y.rank,story?100:76,C.ink,800);
+  text(msg,R,y.msg,story?40:34,C.mute);
+  const cols=story?5:10,s=story?104:70,gap=story?22:13,w=cols*s+(cols-1)*gap;
+  answers.forEach((a,k)=>{const px=(W+w)/2-s-(k%cols)*(s+gap),py=y.sq+Math.floor(k/cols)*(s+gap);
+    box(px,py,s,s,18,a.ok?C.g:C.badl);
+    x.textBaseline='middle';text(a.ok?'✓':'✗',px+s/2,py+s/2,s*.55,a.ok?C.card:C.bad,800,'center');x.textBaseline='alphabetic'});
+  line(y.l1);
+  const t=strongest();
+  if(t){text('أقوى محور',R,y.top,34,C.mute);text(t[0],R,y.top+(story?65:52),story?50:40,C.ink,800);text(`${t[1][0]} من ${t[1][1]}`,L,y.top+(story?65:52),40,C.g,800,'left')}
+  else{text('جرّب أنت أيضاً',R,y.top+40,story?50:40,C.ink,800)}
+  line(y.l2);
+  text('syriakhadra.github.io/quiz',R,y.url,32,C.mute,700,'right','ltr');
+  text('نسخة تجريبية',L,y.url,30,C.mute,400,'left')}
+function openCard(){
+  let story=true,dark=matchMedia('(prefers-color-scheme:dark)').matches;
+  const o=document.createElement('div');o.className='ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-label','بطاقة النتيجة');
+  o.innerHTML=`<div class="sheet"><div class="shd"><b>بطاقة النتيجة</b><button class="x" aria-label="إغلاق">✕</button></div>
+  <div class="seg"><button data-s="1">قصة 9:16</button><button data-s="0">منشور 1:1</button><span></span><button data-d="0">☀️ فاتح</button><button data-d="1">🌙 داكن</button></div>
+  <canvas></canvas><div class="row"><button class="btn p" id="cshare" style="flex-basis:100%">مشاركة الصورة</button><button class="btn o" id="cdl" style="flex-basis:120px">تنزيل الصورة</button><button class="btn o" id="ccopy" style="flex-basis:120px">نسخ الصورة</button></div></div>`;
+  document.body.appendChild(o);
+  const cv=o.querySelector('canvas');let file=null,blob=null;
+  const draw=()=>{drawCard(cv,story,dark);file=blob=null;
+    o.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.s==='1')===story));
+    o.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.d==='1')===dark));
+    cv.toBlob(b=>{blob=b;try{file=new File([b],'syriakhadra-quiz.png',{type:'image/png'})}catch(e){}},'image/png')};
+  const close=()=>{o.remove();removeEventListener('keydown',key)},key=e=>{if(e.key==='Escape')close()};
+  addEventListener('keydown',key);o.onclick=e=>{if(e.target===o)close()};o.querySelector('.x').onclick=close;
+  o.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{story=b.dataset.s==='1';draw()});
+  o.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{dark=b.dataset.d==='1';draw()});
+  const dl=()=>{if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='syriakhadra-quiz.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)};
+  o.querySelector('#cdl').onclick=dl;
+  o.querySelector('#cshare').onclick=async()=>{if(file&&navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file]})}catch(e){if(e.name!=='AbortError')dl()}}else dl()};
+  o.querySelector('#ccopy').onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);toast('نُسخت الصورة')}catch(e){toast('تعذّر النسخ، نزّل الصورة')}};
+  draw();o.querySelector('.x').focus()}
 function end(){
   const st=store('sk_stats')||{n:0,best:0};st.n++;st.best=Math.max(st.best,score);store('sk_stats',st);
   const pct=Math.round(score*100/N);
-  const [ic,title,msg]=score>=9?['🌲','غابة','ممتاز! أنت صديق حقيقي للأشجار.']:score>=7?['🌳','سنديانة','معلوماتك قوية وجذورك ثابتة.']:score>=4?['🌱','غرسة','بداية جيدة، وقليل من السقاية يجعلك أقوى.']:['🌰','بذرة','كل غابة بدأت ببذرة، جرّب جولة جديدة.'];
+  const [ic,title,msg]=level();
   app.innerHTML=`<div class="res"><p class="score"><bdi>${score}</bdi> من ${N} <small dir="ltr">${pct}%</small></p>
   <p class="rank">${ic} ${title}</p><p class="rmsg">${msg}</p>
   <div class="sq">${answers.map((a,k)=>`<span class="${a.ok?'y':'n'}" role="img" aria-label="السؤال ${k+1}: ${a.ok?'صحيح':'غير صحيح'}">${a.ok?'✓':'✗'}</span>`).join('')}</div></div>
   <ul class="review">${answers.map(a=>`<li><b style="color:${a.ok?'var(--g)':'var(--bad)'}">${a.ok?'✓':'✗'}</b><span>${esc(a.c.q)} <span class="tag">(${a.c.a?'صحيح':'خطأ'})</span></span></li>`).join('')}</ul>
-  <div class="row"><button class="btn p" id="share" style="flex-basis:100%">شارك نتيجتك</button><button class="btn o" id="copy" style="flex-basis:130px">نسخ النتيجة</button><button class="btn s" id="again" style="flex-basis:130px">جولة جديدة</button></div>
+  <div class="row"><button class="btn p" id="card-img" style="flex-basis:100%">🖼️ بطاقة النتيجة للمشاركة</button><button class="btn o" id="share" style="flex-basis:100%">شارك كنص</button><button class="btn o" id="copy" style="flex-basis:130px">نسخ النتيجة</button><button class="btn s" id="again" style="flex-basis:130px">جولة جديدة</button></div>
   <div class="cta"><b>هل تريد أن تزرع معنا؟</b><br>نبني فريق متطوعين لسوريا خضرا. <a href="https://forms.gle/Y8gkvvvAWYb16x1y7" target="_blank" rel="noopener">انضم إلينا</a> · <a href="https://syriakhadra.github.io/map/">افتح خريطة سوريا خضرا</a></div>
   <p class="beta">نسخة تجريبية: المعلومات تنتظر مراجعة خبير زراعي سوري قبل اعتمادها.</p>`;
   document.getElementById('again').onclick=()=>{deck=pick();i=0;score=0;answers=[];show()};
   const t=`نتيجتي ${score} من ${N} ${ic} «${title}» في اختبار «هل تعلم؟» من @syriakhadra\n${answers.map(a=>a.ok?'🟩':'🟥').join('')}\nجرّب أنت:`;
   const copy=async()=>{try{await navigator.clipboard.writeText(t+' '+SITE);toast('نُسخت النتيجة، الصقها حيث تريد')}catch(e){toast('تعذّر النسخ')}};
   document.getElementById('copy').onclick=copy;
+  document.getElementById('card-img').onclick=openCard;
   document.getElementById('share').onclick=async()=>{
     if(!navigator.share)return copy();
     try{await navigator.share({title:'هل تعلم؟ سوريا خضرا',text:t,url:SITE})}catch(e){if(e.name!=='AbortError')copy()}};
