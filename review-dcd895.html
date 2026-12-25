@@ -7,8 +7,8 @@
 <title>هل تعلم؟ اختبار سوريا خضرا</title>
 <meta name="description" content="اختبار صحيح أم خطأ عن الأشجار والزراعة في سوريا، من مبادرة سوريا خضرا.">
 <style>
-:root{--bg:#fff3c9;--card:#fffdf4;--ink:#4a2a08;--mute:#7d5a2e;--line:#f0d999;--g:#b45309;--on:#fff;--gd:#6b3506;--gl:#ffe7a3;--leaf:#2f6f24;--leafl:#e4f0cf;--bad:#8a4b12;--badl:#f7e3c4;--soil:#b9741f;--hi:#f2a900;--stamp:#7a4b00;--stampbg:#ffefbd}
-@media (prefers-color-scheme:dark){:root{--bg:#1d1406;--card:#2b1f0b;--ink:#fdefcb;--mute:#cdb17c;--line:#4a3714;--g:#f2a73b;--on:#2b1a02;--gd:#4a2c06;--gl:#43300d;--leaf:#8fd06f;--leafl:#24361a;--bad:#e3b074;--badl:#432b10;--soil:#a8691c;--stamp:#f7c948;--stampbg:#3d2f0a}}
+:root{--bg:#f6f4ec;--card:#fff;--ink:#1d2b22;--mute:#5d6b61;--line:#d9ddd2;--g:#2f7d32;--gd:#1f4d24;--gl:#e3ecd9;--bad:#b45309;--badl:#fbeadb;--hi:#f2c230;--stamp:#8a5a00;--stampbg:#fff4d6;--on:#fff;--leaf:#2f7d32;--leafl:#e3ecd9;--soil:#a9845a}
+@media (prefers-color-scheme:dark){:root{--bg:#111a14;--card:#18241c;--ink:#e8efe6;--mute:#9fb0a3;--line:#2c3b31;--g:#4f9e4f;--gd:#0c1a0f;--gl:#22361f;--bad:#e08a3c;--badl:#3a2614;--stamp:#f2c230;--stampbg:#2e2a14;--on:#fff;--leaf:#6cbf6c;--leafl:#22361f;--soil:#8a6a42}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
@@ -189,16 +189,16 @@ function strongest(){const m={};answers.forEach(a=>{const x=m[a.c.c]||(m[a.c.c]=
 function drawCard(cv,story,dark){
   const W=1080,H=story?1920:1080;cv.width=W;cv.height=H;
   const x=cv.getContext('2d'),F=getComputedStyle(document.body).fontFamily;
-  const C=dark?{bg:'#1d1406',card:'#33240b',ink:'#fdefcb',mute:'#cdb17c',line:'#5a4319',g:'#f7b844',band:'#f2a73b',on:'#2b1a02'}
-    :{bg:'#f7b844',card:'#ffe9a8',ink:'#4a2a08',mute:'#6b4a1e',line:'#e5b94f',g:'#9a4a08',band:'#b45309',on:'#fff8e6'};
+  const C=dark?{bg:'#111a14',card:'#18241c',ink:'#e8efe6',mute:'#9fb0a3',line:'#2c3b31',g:'#6cbf6c',gl:'#22361f',bad:'#e08a3c',badl:'#3a2614'}
+    :{bg:'#e9eee3',card:'#fffdf8',ink:'#1d2a20',mute:'#5f6e63',line:'#dfe4d8',g:'#2e7d32',gl:'#e2edda',bad:'#b4530f',badl:'#fbe8d8'};
   const box=(a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
   const text=(s,a,b,size,c,w,al,dir)=>{x.direction=dir||'rtl';x.textAlign=al||'right';x.fillStyle=c;x.font=`${w||400} ${size}px ${F}`;x.fillText(s,a,b)};
   const line=b=>{x.fillStyle=C.line;x.fillRect(130,b,820,3)};
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
   box(60,story?170:40,960,story?1580:1000,40,C.card);
   const [ic,title,msg]=level(),R=950,L=130;
-  const y=story?{head:280,sub:420,score:720,rank:890,msg:970,sq:1030,l1:1350,top:1420,l2:1520,url:1700,say:1600}
-              :{head:125,sub:205,score:420,rank:540,msg:600,sq:640,l1:780,top:840,l2:0,url:1012,say:958};
+  const y=story?{head:280,sub:420,score:720,rank:890,msg:970,sq:1030,l1:1350,top:1420,l2:1590,url:1680}
+              :{head:125,sub:205,score:420,rank:540,msg:600,sq:640,l1:780,top:840,l2:930,url:990};
   text('سوريا خضرا',R,y.head,48,C.g,800);text('هل تعلم؟',L,y.head,38,C.mute,700,'left');
   text('غابتي في اختبار أشجار سوريا وزراعتها',R,y.sub,40,C.g,700);
   const big=story?260:170,small=story?90:66;x.font=`800 ${small}px ${F}`;x.direction='ltr';const nw=x.measureText('/'+N).width;
@@ -212,8 +212,7 @@ function drawCard(cv,story,dark){
   const t=strongest();
   if(t){text('أقوى محور',R,y.top,34,C.mute);text(t[0],R,y.top+(story?65:52),story?50:40,C.ink,800);text(`${t[1][0]} من ${t[1][1]}`,L,y.top+(story?65:52),40,C.g,800,'left')}
   else{text('جرّب أنت أيضاً',R,y.top+40,story?50:40,C.ink,800)}
-  if(story){line(y.l2);box(130,y.say-55,820,86,43,C.band)}
-  text('زرعتُ غابتي… أرني غابتك',W/2,y.say,story?42:34,story?C.on:C.g,800,'center');
+  line(y.l2);
   text('syriakhadra.github.io/quiz',R,y.url,32,C.mute,700,'right','ltr');
   text('نسخة تجريبية',L,y.url,30,C.mute,400,'left')}
 function openCard(){
@@ -249,7 +248,7 @@ function end(){
   <div class="cta"><b>هل تريد أن تزرع معنا؟</b><br>نبني فريق متطوعين لسوريا خضرا. <a href="https://forms.gle/Y8gkvvvAWYb16x1y7" target="_blank" rel="noopener">انضم إلينا</a> · <a href="https://syriakhadra.github.io/map/">افتح خريطة سوريا خضرا</a></div>
   <p class="beta">نسخة تجريبية: المعلومات تنتظر مراجعة خبير زراعي سوري قبل اعتمادها.</p>`;
   document.getElementById('again').onclick=()=>{deck=pick();i=0;score=0;answers=[];show()};
-  const t=`نتيجتي ${score} من ${N} ${ic} «${title}» في اختبار «هل تعلم؟» من @syriakhadra\n${answers.map(a=>a.ok?'🌳':'🌰').join('')}\nزرعتُ غابتي… أرني غابتك:`;
+  const t=`نتيجتي ${score} من ${N} ${ic} «${title}» في اختبار «هل تعلم؟» من @syriakhadra\n${answers.map(a=>a.ok?'🌳':'🌰').join('')}\nجرّب أنت:`;
   const copy=async()=>{try{await navigator.clipboard.writeText(t+' '+SITE);toast('نُسخت النتيجة، الصقها حيث تريد')}catch(e){toast('تعذّر النسخ')}};
   document.getElementById('copy').onclick=copy;
   document.getElementById('card-img').onclick=openCard;
