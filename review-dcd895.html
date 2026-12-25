@@ -130,7 +130,8 @@ function pick(){
   const fresh=c=>!seen.includes(c.id);
   const take=(arr,n)=>{const f=shuffle(arr.filter(fresh)),o=shuffle(arr.filter(c=>!fresh(c)));return f.concat(o).slice(0,n)};
   const t=CARDS.filter(c=>c.a),f=CARDS.filter(c=>!c.a);
-  const d=shuffle(take(t,N/2).concat(take(f,N/2)));
+  const nt=4+Math.floor(Math.random()*3);
+  const d=shuffle(take(t,nt).concat(take(f,N-nt)));
   seen=seen.concat(d.map(c=>c.id));if(seen.length>=CARDS.length-N/2)seen=d.map(c=>c.id);
   store('sk_seen',seen);return d}
 function start(){
