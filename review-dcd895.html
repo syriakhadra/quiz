@@ -31,17 +31,6 @@ h1{font-size:1.9rem;line-height:1.3;margin:6px 0 8px}
 .chip{align-self:flex-start;background:var(--gl);color:var(--ink);font-size:.82rem;font-weight:700;padding:3px 12px;border-radius:99px}
 .pic{display:flex;justify-content:center;background:var(--gl);border-radius:16px;padding:10px}.pic.sm{padding:4px;border-radius:12px;flex:none}.art{display:block}
 .ph{margin:0;display:flex;flex-direction:column;gap:4px}.ph img{width:100%;height:210px;object-fit:cover;border-radius:16px;background:var(--gl);display:block;-webkit-user-drag:none;pointer-events:none}.ph figcaption{font-size:.7rem;color:var(--mute)}.ph figcaption a{color:inherit}.ph-sm{width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;background:var(--gl)}
-.ph,.card>.pic{position:relative}
-.swh{position:absolute;top:0;left:0;right:0;height:210px;pointer-events:none;overflow:hidden;border-radius:16px;animation:swoff .5s ease 7s forwards}
-.swh.off{display:none}
-.swh .hand{position:absolute;left:50%;bottom:14px;margin-left:-36px;width:72px;height:72px;border-radius:50%;background:#fffd;box-shadow:0 3px 12px #0007;display:flex;align-items:center;justify-content:center;font-size:46px;line-height:1;filter:drop-shadow(0 2px 6px #000a);animation:swm 3.4s ease-in-out 2}
-.swh b{position:absolute;top:12px;padding:5px 14px;border-radius:99px;color:#fff;font-size:1rem;box-shadow:0 2px 8px #0006;opacity:.9}
-.swh .r{right:24px;background:#2e7d32;animation:swr 3.4s ease-in-out 2}
-.swh .l{left:24px;background:#a94a2a;animation:swl 3.4s ease-in-out 2}
-@keyframes swm{0%,100%{transform:none}22%,34%{transform:translateX(95px) rotate(18deg)}50%{transform:none}72%,84%{transform:translateX(-95px) rotate(-18deg)}}
-@keyframes swr{22%,34%{transform:scale(1.3);opacity:1}46%{transform:none}}
-@keyframes swl{72%,84%{transform:scale(1.3);opacity:1}96%{transform:none}}
-@keyframes swoff{to{opacity:0;visibility:hidden}}
 .q{font-size:1.45rem;font-weight:800;line-height:1.55;margin:auto 0}
 .hint{font-size:.85rem;color:var(--mute);text-align:center;margin-top:10px}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
@@ -68,7 +57,7 @@ footer{margin-top:22px;font-size:.8rem;color:var(--mute);text-align:center}
 footer a{color:inherit}
 .toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:99px;font-size:.9rem;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.swh .hand,.swh b{animation:none}.card,.bar i{transition:none}}
+@media (prefers-reduced-motion:reduce){.card,.bar i{transition:none}}
 </style>
 </head>
 <body>
@@ -155,9 +144,6 @@ function show(){
   <p class="hint">أو اسحب البطاقة: يميناً «صحيح»، يساراً «خطأ»</p>`;
   document.getElementById('bt').onclick=()=>answer(true);
   document.getElementById('bf').onclick=()=>answer(false);
-  const card=document.getElementById('card'),pw=card.querySelector('.ph,.pic');
-  if(pw){pw.insertAdjacentHTML('beforeend','<div class="swh" aria-hidden="true"><b class="r"><bdi dir="ltr">صحيح ➜</bdi></b><b class="l"><bdi dir="ltr">⬅ خطأ</bdi></b><span class="hand">👆</span></div>');
-    card.addEventListener('pointerdown',()=>{const h=card.querySelector('.swh');if(h)h.classList.add('off')},{once:true})}
   swipe(document.getElementById('card'));if(deck[i+1])preload(deck[i+1].id);
   document.getElementById('bt').focus({preventScroll:true})}
 function swipe(el){
