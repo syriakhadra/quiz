@@ -7,18 +7,18 @@
 <title>هل تعلم؟ اختبار سوريا خضرا</title>
 <meta name="description" content="اختبار صحيح أم خطأ عن الأشجار والزراعة في سوريا، من مبادرة سوريا خضرا.">
 <style>
-:root{--bg:#f6f4ec;--card:#fff;--ink:#1d2b22;--mute:#5d6b61;--line:#d9ddd2;--g:#2f7d32;--gd:#1f4d24;--gl:#e3ecd9;--bad:#b45309;--badl:#fbeadb;--hi:#f2c230;--stamp:#8a5a00;--stampbg:#fff4d6}
-@media (prefers-color-scheme:dark){:root{--bg:#111a14;--card:#18241c;--ink:#e8efe6;--mute:#9fb0a3;--line:#2c3b31;--g:#4f9e4f;--gd:#0c1a0f;--gl:#22361f;--bad:#e08a3c;--badl:#3a2614;--stamp:#f2c230;--stampbg:#2e2a14}}
+:root{--bg:#fff3c9;--card:#fffdf4;--ink:#4a2a08;--mute:#7d5a2e;--line:#f0d999;--g:#b45309;--on:#fff;--gd:#6b3506;--gl:#ffe7a3;--leaf:#2f6f24;--leafl:#e4f0cf;--bad:#8a4b12;--badl:#f7e3c4;--soil:#b9741f;--hi:#f2a900;--stamp:#7a4b00;--stampbg:#ffefbd}
+@media (prefers-color-scheme:dark){:root{--bg:#1d1406;--card:#2b1f0b;--ink:#fdefcb;--mute:#cdb17c;--line:#4a3714;--g:#f2a73b;--on:#2b1a02;--gd:#4a2c06;--gl:#43300d;--leaf:#8fd06f;--leafl:#24361a;--bad:#e3b074;--badl:#432b10;--soil:#a8691c;--stamp:#f7c948;--stampbg:#3d2f0a}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;-webkit-tap-highlight-color:transparent}
 main{max-width:520px;margin:0 auto;padding:18px 16px 40px;min-height:100vh;display:flex;flex-direction:column}
 header{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--g);text-decoration:none}
+.brand{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--leaf);text-decoration:none}
 .tag{font-size:.82rem;color:var(--mute)}
 h1{font-size:1.9rem;line-height:1.3;margin:6px 0 8px}
 .lead{color:var(--mute);margin:0 0 18px}
 .btn{font:inherit;font-weight:800;border:0;border-radius:16px;padding:14px 18px;min-height:52px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-.btn.p{background:var(--g);color:#fff}
+.btn.p{background:var(--g);color:var(--on)}
 .btn.o{background:var(--card);color:var(--ink);border:2px solid var(--ink)}
 .btn.s{background:var(--gl);color:var(--ink)}
 .btn:focus-visible{outline:3px solid var(--hi);outline-offset:2px}
@@ -35,18 +35,19 @@ h1{font-size:1.9rem;line-height:1.3;margin:6px 0 8px}
 .hint{font-size:.85rem;color:var(--mute);text-align:center;margin-top:10px}
 .ans{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
 .verdict{display:flex;align-items:center;justify-content:space-between;border-radius:14px;padding:10px 14px;font-weight:800}
-.verdict.ok{background:var(--gl);color:var(--g)}
+.verdict.ok{background:var(--leafl);color:var(--leaf)}
 .verdict.no{background:var(--badl);color:var(--bad)}
-.pill{font-size:.8rem;padding:2px 10px;border-radius:99px;color:#fff}
-.pill.t{background:var(--g)}.pill.f{background:var(--bad)}
+.pill{font-size:.8rem;padding:2px 10px;border-radius:99px;color:var(--card)}
+.pill.t{background:var(--leaf)}.pill.f{background:var(--bad)}
 .exp{background:var(--bg);border-radius:14px;padding:12px 14px;font-size:.98rem}
 .src{font-size:.85rem;color:var(--mute)}
 .src a{color:inherit}
 .stamp{align-self:flex-start;font-size:.75rem;font-weight:700;color:var(--stamp);background:var(--stampbg);border-radius:6px;padding:1px 8px}
-.stamp-x{color:var(--g);font-size:.8rem}
+.stamp-x{color:var(--leaf);font-size:.8rem}
 .score{font-size:3.2rem;font-weight:800;color:var(--g);line-height:1.1;margin:8px 0}
 .res{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 12px 18px;text-align:center;margin-bottom:14px}.res p{margin:0}.res .score small{font-size:1.1rem;color:var(--mute)}.rank{font-size:1.6rem;font-weight:800}.res .rmsg{color:var(--mute);margin:2px 0 14px}.sq{display:flex;justify-content:center;gap:4px}.sq span{flex:1;max-width:28px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800}.sq .y{background:var(--gl);color:var(--g)}.sq .n{background:var(--badl);color:var(--bad)}
 .ov{position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:20;overflow:auto;padding:12px}.sheet{background:var(--bg);color:var(--ink);border-radius:20px;padding:14px;max-width:460px;margin:auto}.shd{display:flex;justify-content:space-between;align-items:center}.x{background:none;border:0;color:var(--ink);font-size:1.4rem;padding:6px 10px;cursor:pointer}.seg{display:flex;gap:4px;margin:8px 0;flex-wrap:wrap}.seg span{flex:1}.seg button{font:inherit;font-size:.85rem;border:1px solid var(--line);background:none;color:var(--mute);border-radius:10px;padding:6px 8px;cursor:pointer}.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;border-color:var(--g)}.sheet canvas{display:block;margin:0 auto 10px;max-width:100%;max-height:55vh;width:auto;height:auto;border-radius:12px}
+.forest{display:block;width:100%;height:auto}.prog .forest{flex:1;min-width:0}.res .forest{max-width:320px;margin:0 auto}.grow{animation:grow .6s ease-out;transform-origin:0 35px}@keyframes grow{from{transform:scale(0)}}@media (prefers-reduced-motion:reduce){.grow{animation:none}}
 .review{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
 .review li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:.92rem;display:flex;gap:10px;align-items:flex-start}
 .review b{flex:none}
@@ -139,7 +140,7 @@ function start(){
   document.getElementById('go').onclick=()=>{deck=pick();i=0;score=0;answers=[];show()};CARDS.slice(0,0)}
 function show(){
   const c=deck[i];
-  app.innerHTML=`<div class="prog"><div class="bar"><i style="width:${i/N*100}%"></i></div><span>${i+1} من ${N}</span></div>
+  app.innerHTML=`<div class="prog">${forest(i,10)}<span>${i+1} من ${N}</span></div>
   <div class="card" id="card">${photo(c.id,true)}<span class="chip">${esc(c.c)}</span><p class="q">${esc(c.q)}</p></div>
   <div class="ans"><button class="btn p" id="bt"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>صحيح</button>
   <button class="btn o" id="bf"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>خطأ</button></div>
@@ -158,9 +159,9 @@ function swipe(el){
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 function answer(v){
   const c=deck[i],ok=v===c.a;if(ok)score++;answers.push({c,ok});
-  app.innerHTML=`<div class="prog"><div class="bar"><i style="width:${(i+1)/N*100}%"></i></div><span>${i+1} من ${N}</span></div>
+  app.innerHTML=`<div class="prog">${forest(i+1,10,true)}<span>${i+1} من ${N}</span></div>
   <div class="card">
-   <div class="verdict ${ok?'ok':'no'}"><span>${ok?'جوابك صحيح!':'جوابك غير صحيح'}</span><span class="pill ${c.a?'t':'f'}">${c.a?'صحيح':'خطأ'}</span></div>
+   <div class="verdict ${ok?'ok':'no'}"><span>${ok?'جوابك صحيح، نبتت شجرة!':'غير صحيح، بذرة تنتظر الماء'}</span><span class="pill ${c.a?'t':'f'}">${c.a?'صحيح':'خطأ'}</span></div>
    <div style="display:flex;align-items:center;gap:12px">${photo(c.id,false)}<span class="chip">${esc(c.c)}</span></div>
    <p style="margin:0;font-weight:800;font-size:1.15rem">${esc(c.q)}</p>
    <div class="exp">${esc(c.e)}</div>
@@ -169,39 +170,50 @@ function answer(v){
   </div>
   <button class="btn p" id="nx" style="margin-top:16px">${i+1<N?'البطاقة التالية':'اعرف نتيجتك'}</button>`;
   const nx=document.getElementById('nx');nx.onclick=()=>{i++;i<N?show():end()};nx.focus({preventScroll:true})}
+function forest(n,cols,grow){
+  let h='';const rows=Math.ceil(N/cols);
+  for(let k=0;k<N;k++){const X=(cols-1-k%cols)*56+28,Y=Math.floor(k/cols)*66+24,a=answers[k];
+    h+=`<g transform="translate(${X} ${Y})"><ellipse cy="35" rx="${a?17:11}" ry="5" fill="var(--soil)" opacity="${a?1:.35}"/>${!a?'':`<g class="${grow&&k===n-1?'grow':''}">${a.ok?'<rect x="-3" y="12" width="6" height="23" rx="2" fill="#7a4a18"/><circle r="20" fill="#3f7d2c"/><circle cx="-8" cy="6" r="12" fill="#55993a"/>':'<ellipse cy="27" rx="6" ry="8.5" fill="#fff0bd" stroke="#8a4b12" stroke-width="2"/>'}</g>`}</g>`}
+  const t=answers.filter(a=>a.ok).length;
+  return `<svg class="forest" viewBox="0 0 ${cols*56} ${rows*66}" role="img" aria-label="غابتك: ${t} أشجار و${answers.length-t} بذور">${h}</svg>`}
+function paintForest(x,top,cols,sc){
+  const dot=(a,b,rx,ry,c)=>{x.fillStyle=c;x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fill()};
+  answers.forEach((a,k)=>{x.save();x.translate(540+((cols-1)/2-k%cols)*56*sc,top+(Math.floor(k/cols)*66+24)*sc);x.scale(sc,sc);
+    dot(0,35,17,5,'#8a4b12');
+    if(a.ok){x.fillStyle='#7a4a18';x.fillRect(-3,12,6,23);dot(0,0,20,20,'#3f7d2c');dot(-8,6,12,12,'#55993a')}
+    else{dot(0,27,7,9.5,'#8a4b12');dot(0,27,5,7.5,'#fff0bd')}
+    x.restore()})}
 function level(){return score>=9?['🌲','غابة','ممتاز! أنت صديق حقيقي للأشجار.']:score>=7?['🌳','سنديانة','معلوماتك قوية وجذورك ثابتة.']:score>=4?['🌱','غرسة','بداية جيدة، وقليل من السقاية يجعلك أقوى.']:['🌰','بذرة','كل غابة بدأت ببذرة، جرّب جولة جديدة.']}
 function strongest(){const m={};answers.forEach(a=>{const x=m[a.c.c]||(m[a.c.c]=[0,0]);x[1]++;if(a.ok)x[0]++});
   const l=Object.entries(m).filter(e=>e[1][1]>1&&e[1][0]>0).sort((a,b)=>b[1][0]/b[1][1]-a[1][0]/a[1][1]||b[1][0]-a[1][0]);return l[0]}
 function drawCard(cv,story,dark){
   const W=1080,H=story?1920:1080;cv.width=W;cv.height=H;
   const x=cv.getContext('2d'),F=getComputedStyle(document.body).fontFamily;
-  const C=dark?{bg:'#111a14',card:'#18241c',ink:'#e8efe6',mute:'#9fb0a3',line:'#2c3b31',g:'#6cbf6c',gl:'#22361f',bad:'#e08a3c',badl:'#3a2614'}
-    :{bg:'#e9eee3',card:'#fffdf8',ink:'#1d2a20',mute:'#5f6e63',line:'#dfe4d8',g:'#2e7d32',gl:'#e2edda',bad:'#b4530f',badl:'#fbe8d8'};
+  const C=dark?{bg:'#1d1406',card:'#33240b',ink:'#fdefcb',mute:'#cdb17c',line:'#5a4319',g:'#f7b844',band:'#f2a73b',on:'#2b1a02'}
+    :{bg:'#f7b844',card:'#ffe9a8',ink:'#4a2a08',mute:'#6b4a1e',line:'#e5b94f',g:'#9a4a08',band:'#b45309',on:'#fff8e6'};
   const box=(a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
   const text=(s,a,b,size,c,w,al,dir)=>{x.direction=dir||'rtl';x.textAlign=al||'right';x.fillStyle=c;x.font=`${w||400} ${size}px ${F}`;x.fillText(s,a,b)};
   const line=b=>{x.fillStyle=C.line;x.fillRect(130,b,820,3)};
   x.fillStyle=C.bg;x.fillRect(0,0,W,H);
   box(60,story?170:40,960,story?1580:1000,40,C.card);
   const [ic,title,msg]=level(),R=950,L=130;
-  const y=story?{head:280,sub:420,score:720,rank:890,msg:970,sq:1060,l1:1350,top:1430,l2:1590,url:1680}
-              :{head:125,sub:205,score:420,rank:540,msg:605,sq:660,l1:780,top:845,l2:930,url:990};
-  text('🌳 سوريا خضرا',R,y.head,48,C.g,800);text('هل تعلم؟',L,y.head,38,C.mute,700,'left');
-  text('نتيجتي في اختبار أشجار سوريا وزراعتها',R,y.sub,40,C.g,700);
+  const y=story?{head:280,sub:420,score:720,rank:890,msg:970,sq:1030,l1:1350,top:1420,l2:1520,url:1700,say:1600}
+              :{head:125,sub:205,score:420,rank:540,msg:600,sq:640,l1:780,top:840,l2:0,url:1012,say:958};
+  text('سوريا خضرا',R,y.head,48,C.g,800);text('هل تعلم؟',L,y.head,38,C.mute,700,'left');
+  text('غابتي في اختبار أشجار سوريا وزراعتها',R,y.sub,40,C.g,700);
   const big=story?260:170,small=story?90:66;x.font=`800 ${small}px ${F}`;x.direction='ltr';const nw=x.measureText('/'+N).width;
   text('/'+N,R,y.score,small,C.mute,800,'right','ltr');
   text(String(score),R-nw-10,y.score,big,C.ink,800,'right','ltr');
   text(Math.round(score*100/N)+'%',L,y.score,story?56:44,C.g,800,'left','ltr');
   text(`${ic} ${title}`,R,y.rank,story?100:76,C.ink,800);
   text(msg,R,y.msg,story?40:34,C.mute);
-  const cols=story?5:10,s=story?104:70,gap=story?22:13,w=cols*s+(cols-1)*gap;
-  answers.forEach((a,k)=>{const px=(W+w)/2-s-(k%cols)*(s+gap),py=y.sq+Math.floor(k/cols)*(s+gap);
-    box(px,py,s,s,18,a.ok?C.g:C.badl);
-    x.textBaseline='middle';text(a.ok?'✓':'✗',px+s/2,py+s/2,s*.55,a.ok?C.card:C.bad,800,'center');x.textBaseline='alphabetic'});
+  paintForest(x,y.sq,story?5:10,story?2.3:1.55);
   line(y.l1);
   const t=strongest();
   if(t){text('أقوى محور',R,y.top,34,C.mute);text(t[0],R,y.top+(story?65:52),story?50:40,C.ink,800);text(`${t[1][0]} من ${t[1][1]}`,L,y.top+(story?65:52),40,C.g,800,'left')}
   else{text('جرّب أنت أيضاً',R,y.top+40,story?50:40,C.ink,800)}
-  line(y.l2);
+  if(story){line(y.l2);box(130,y.say-55,820,86,43,C.band)}
+  text('زرعتُ غابتي… أرني غابتك',W/2,y.say,story?42:34,story?C.on:C.g,800,'center');
   text('syriakhadra.github.io/quiz',R,y.url,32,C.mute,700,'right','ltr');
   text('نسخة تجريبية',L,y.url,30,C.mute,400,'left')}
 function openCard(){
@@ -231,13 +243,13 @@ function end(){
   const [ic,title,msg]=level();
   app.innerHTML=`<div class="res"><p class="score"><bdi>${score}</bdi> من ${N} <small dir="ltr">${pct}%</small></p>
   <p class="rank">${ic} ${title}</p><p class="rmsg">${msg}</p>
-  <div class="sq">${answers.map((a,k)=>`<span class="${a.ok?'y':'n'}" role="img" aria-label="السؤال ${k+1}: ${a.ok?'صحيح':'غير صحيح'}">${a.ok?'✓':'✗'}</span>`).join('')}</div></div>
-  <ul class="review">${answers.map(a=>`<li><b style="color:${a.ok?'var(--g)':'var(--bad)'}">${a.ok?'✓':'✗'}</b><span>${esc(a.c.q)} <span class="tag">(${a.c.a?'صحيح':'خطأ'})</span></span></li>`).join('')}</ul>
+  ${forest(N,5)}</div>
+  <ul class="review">${answers.map(a=>`<li><b>${a.ok?'🌳':'🌰'}</b><span>${esc(a.c.q)} <span class="tag">(${a.c.a?'صحيح':'خطأ'})</span></span></li>`).join('')}</ul>
   <div class="row"><button class="btn p" id="card-img" style="flex-basis:100%">🖼️ بطاقة النتيجة للمشاركة</button><button class="btn o" id="share" style="flex-basis:100%">شارك كنص</button><button class="btn o" id="copy" style="flex-basis:130px">نسخ النتيجة</button><button class="btn s" id="again" style="flex-basis:130px">جولة جديدة</button></div>
   <div class="cta"><b>هل تريد أن تزرع معنا؟</b><br>نبني فريق متطوعين لسوريا خضرا. <a href="https://forms.gle/Y8gkvvvAWYb16x1y7" target="_blank" rel="noopener">انضم إلينا</a> · <a href="https://syriakhadra.github.io/map/">افتح خريطة سوريا خضرا</a></div>
   <p class="beta">نسخة تجريبية: المعلومات تنتظر مراجعة خبير زراعي سوري قبل اعتمادها.</p>`;
   document.getElementById('again').onclick=()=>{deck=pick();i=0;score=0;answers=[];show()};
-  const t=`نتيجتي ${score} من ${N} ${ic} «${title}» في اختبار «هل تعلم؟» من @syriakhadra\n${answers.map(a=>a.ok?'🟩':'🟥').join('')}\nجرّب أنت:`;
+  const t=`نتيجتي ${score} من ${N} ${ic} «${title}» في اختبار «هل تعلم؟» من @syriakhadra\n${answers.map(a=>a.ok?'🌳':'🌰').join('')}\nزرعتُ غابتي… أرني غابتك:`;
   const copy=async()=>{try{await navigator.clipboard.writeText(t+' '+SITE);toast('نُسخت النتيجة، الصقها حيث تريد')}catch(e){toast('تعذّر النسخ')}};
   document.getElementById('copy').onclick=copy;
   document.getElementById('card-img').onclick=openCard;
