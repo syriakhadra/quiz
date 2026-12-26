@@ -173,7 +173,7 @@ function answer(v){
   const c=deck[i],ok=v===c.a;if(ok)score++;answers.push({c,ok});
   app.innerHTML=`<div class="prog">${squares(10,true)}<span>${i+1} من ${N}</span></div>
   <div class="card">
-   <div class="verdict ${ok?'ok':'no'}"><span>${ok?'صحيح':'غير صحيح'}</span><span class="pill ${c.a?'t':'f'}">الجواب: ${c.a?'صحيح':'خطأ'}</span></div>
+   <div class="verdict ${ok?'ok':'no'}"><span>${ok?'أحسنت! إجابتك صحيحة':'للأسف، إجابتك خاطئة'}</span><span class="pill ${c.a?'t':'f'}">العبارة: ${c.a?'صحيحة':'خاطئة'}</span></div>
    <div style="display:flex;align-items:center;gap:12px">${photo(c.id,false)}<span class="chip">${esc(c.c)}</span></div>
    <p style="margin:0;font-weight:800;font-size:1.15rem">${esc(c.q)}</p>
    <div class="exp">${esc(c.e)}</div>
