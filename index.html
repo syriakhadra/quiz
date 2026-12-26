@@ -202,8 +202,7 @@ function strongest(){const m={};answers.forEach(a=>{const x=m[a.c.c]||(m[a.c.c]=
 function drawCard(cv,story,dark){
   const W=1080,H=story?1920:1080;cv.width=W;cv.height=H;
   const x=cv.getContext('2d'),F=getComputedStyle(document.body).fontFamily;
-  const C=dark?{bg:'#111a14',card:'#18241c',ink:'#e8efe6',mute:'#9fb0a3',line:'#2c3b31',g:'#6cbf6c',gl:'#22361f',bad:'#e08a3c',badl:'#3a2614'}
-    :{bg:'#e9eee3',card:'#fffdf8',ink:'#1d2a20',mute:'#5f6e63',line:'#dfe4d8',g:'#2e7d32',gl:'#e2edda',bad:'#b4530f',badl:'#fbe8d8'};
+  const C={bg:BGS[cardBg][0],card:BGS[cardBg][1],ink:'#1d2a20',mute:'#5f6e63',line:'#dfe4d8',g:'#2e7d32',gl:'#e2edda'};
   const box=(a,b,w,h,r,c)=>{x.fillStyle=c;x.beginPath();x.moveTo(a+r,b);x.arcTo(a+w,b,a+w,b+h,r);x.arcTo(a+w,b+h,a,b+h,r);x.arcTo(a,b+h,a,b,r);x.arcTo(a,b,a+w,b,r);x.fill()};
   const text=(s,a,b,size,c,w,al,dir)=>{x.direction=dir||'rtl';x.textAlign=al||'right';x.fillStyle=c;x.font=`${w||400} ${size}px ${F}`;x.fillText(s,a,b)};
   const line=b=>{x.fillStyle=C.line;x.fillRect(130,b,820,3)};
@@ -228,6 +227,10 @@ function drawCard(cv,story,dark){
   line(y.l2);
   text('syriakhadra.github.io/quiz',R,y.url,32,C.mute,700,'right','ltr');
   text('نسخة تجريبية',L,y.url,30,C.mute,400,'left')}
+// three result-card backgrounds [page, card]: one is drawn at random for each finished round, never the same twice in a row
+const BGS=[['#2e7d32','#fffdf8'],['#e4f1da','#ffffff'],['#f2c230','#fffdf8']];
+let cardBg=0;
+function pickBg(){const last=store('sk_bg');const free=BGS.map((_,k)=>k).filter(k=>k!==last);cardBg=free[Math.floor(Math.random()*free.length)];store('sk_bg',cardBg)}
 function shareText(){
   const rows=[0,5].map(k=>answers.slice(k,k+5).map(a=>a.ok?'🟩':'⬜').join('')).join('\n');
   return `حصلت على ${score} من ${N} في اختبار «هل تعلم» الزراعي 🌿\n${rows}\nوأنت، كم نتيجتك؟`}
@@ -242,7 +245,8 @@ function openShare(){
   <a class="btn s" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${q(full)}">X (تويتر)</a>
   <a class="btn s" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${q(url)}">فيسبوك</a>
   <a class="btn s" target="_blank" rel="noopener" href="https://t.me/share/url?url=${q(url)}&text=${q(txt)}">تلغرام</a></div>
-  <button class="btn o" id="scopy">نسخ النتيجة</button></div>`;
+  <button class="btn o" id="scopy">نسخ النتيجة (نص)</button>
+  <button class="btn o" id="cimg" hidden>نسخ الصورة</button></div>`;
   document.body.appendChild(d);
   const close=()=>{d.remove();removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};
   addEventListener('keydown',esc_);
@@ -250,9 +254,12 @@ function openShare(){
   d.querySelector('#scopy').onclick=async()=>{try{await navigator.clipboard.writeText(full)}catch(e){const a=document.createElement('textarea');a.value=full;d.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast('نُسخت النتيجة، الصقها حيث تريد')};
   // the image button appears only where the device can share files (mostly phones); nothing is ever downloaded
   cv.toBlob(b=>{if(!b)return;const file=new File([b],'syriakhadra-quiz.png',{type:'image/png'});
+    if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){const c=d.querySelector('#cimg');c.hidden=false;
+      c.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('نُسخت الصورة، الصقها حيث تريد')}catch(e){toast('متصفحك لا يسمح بنسخ الصورة، اضغط عليها مطولاً')}}}
     if(navigator.canShare&&navigator.canShare({files:[file]})){const s=d.querySelector('#simg');s.hidden=false;
       s.onclick=async()=>{try{await navigator.share({files:[file],text:full})}catch(e){if(e.name!=='AbortError')toast('تعذرت مشاركة الصورة، جرّب الأزرار الأخرى')}}}},'image/png')}
 function end(){
+  pickBg();
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'quiz-finished',title:'أنهى جولة',event:true});
   const st=store('sk_stats')||{n:0,best:0};st.n++;st.best=Math.max(st.best,score);store('sk_stats',st);
   const pct=Math.round(score*100/N);
