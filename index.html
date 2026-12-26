@@ -236,16 +236,12 @@ function shareText(){
   return `حصلت على ${score} من ${N} في اختبار «هل تعلم» الزراعي 🌿\n${rows}\nوأنت، كم نتيجتك؟`}
 function openShare(){
   const cv=document.createElement('canvas');drawCard(cv,true,false);
-  const txt=shareText(),url=SITE,full=txt+'\n'+url,q=encodeURIComponent;
+  const full=shareText()+'\n'+SITE;
   const d=document.createElement('div');d.className='share';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','شارك نتيجتك');
   d.innerHTML=`<div class="sheet"><div class="sh"><b>شارك نتيجتك</b><button class="x" aria-label="إغلاق">✕</button></div>
   <img alt="بطاقة نتيجتك" src="${cv.toDataURL('image/png')}">
-  <button class="btn p" id="simg" hidden>مشاركة الصورة</button>
-  <div class="nets"><a class="btn s" target="_blank" rel="noopener" href="https://wa.me/?text=${q(full)}">واتساب</a>
-  <a class="btn s" target="_blank" rel="noopener" href="https://x.com/intent/post?text=${q(full)}">X (تويتر)</a>
-  <a class="btn s" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=${q(url)}">فيسبوك</a>
-  <a class="btn s" target="_blank" rel="noopener" href="https://t.me/share/url?url=${q(url)}&text=${q(txt)}">تلغرام</a></div>
-  <button class="btn o" id="scopy">نسخ النتيجة (نص)</button>
+  <button class="btn p" id="simg" hidden>مشاركة النتيجة</button>
+  <button class="btn o" id="scopy">نسخ النتيجة كنص</button>
   <button class="btn o" id="cimg" hidden>نسخ الصورة</button></div>`;
   document.body.appendChild(d);
   const close=()=>{d.remove();removeEventListener('keydown',esc_)},esc_=e=>{if(e.key==='Escape')close()};
@@ -257,7 +253,7 @@ function openShare(){
     if(navigator.clipboard&&navigator.clipboard.write&&window.ClipboardItem){const c=d.querySelector('#cimg');c.hidden=false;
       c.onclick=async()=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('نُسخت الصورة، الصقها حيث تريد')}catch(e){toast('متصفحك لا يسمح بنسخ الصورة، اضغط عليها مطولاً')}}}
     if(navigator.canShare&&navigator.canShare({files:[file]})){const s=d.querySelector('#simg');s.hidden=false;
-      s.onclick=async()=>{try{await navigator.share({files:[file],text:full})}catch(e){if(e.name!=='AbortError')toast('تعذرت مشاركة الصورة، جرّب الأزرار الأخرى')}}}},'image/png')}
+      s.onclick=async()=>{try{await navigator.share({files:[file],text:full})}catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة، استعمل أزرار النسخ')}}}},'image/png')}
 function end(){
   pickBg();
   if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'quiz-finished',title:'أنهى جولة',event:true});
