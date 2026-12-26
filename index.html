@@ -72,11 +72,11 @@ footer a{color:inherit}
 <body>
 <main>
 <header>
-<a class="brand" href="https://syriakhadra.github.io/map/"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M12 2C17 6 19 11 12 17 5 11 7 6 12 2Z" fill="currentColor"/><path d="M12 9v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>سوريا خضرا</a>
+<a class="brand" href="./"><svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24"><path d="M12 2C17 6 19 11 12 17 5 11 7 6 12 2Z" fill="currentColor"/><path d="M12 9v13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>سوريا خضرا</a>
 <span class="tag" dir="ltr">@syriakhadra</span>
 </header>
 <div id="app" class="stage" aria-live="polite"></div>
-<footer>سوريا خضرا · مبادرة سورية مفتوحة لإعادة الغطاء النباتي · <a href="https://syriakhadra.github.io/map/">الخريطة</a> · <a href="https://syriakhadra.github.io/syria-khadra/">موقع سوريا خضرا</a><details id="credits"><summary>مصادر الصور</summary><ul></ul></details></footer>
+<footer>سوريا خضرا · مبادرة سورية مفتوحة لإعادة الغطاء النباتي<details id="credits"><summary>مصادر الصور</summary><ul></ul></details></footer>
 </main>
 <div class="toast" id="toast" role="status"></div>
 <script>
@@ -265,7 +265,7 @@ function end(){
   ${squares(5)}</div>
   <ul class="review">${answers.map(a=>`<li><b>${mark(a.ok)}</b><span>${esc(a.c.q)} <span class="tag">(${a.c.a?'صحيح':'خطأ'})</span></span></li>`).join('')}</ul>
   <div class="row"><button class="btn p" id="share">شارك</button><button class="btn s" id="again">العب من جديد</button></div>
-  <div class="cta"><b>هل تريد أن تزرع معنا؟</b><br>نبني فريق متطوعين لسوريا خضرا. <a href="https://forms.gle/Y8gkvvvAWYb16x1y7" target="_blank" rel="noopener">انضم إلينا</a> · <a href="https://syriakhadra.github.io/map/">افتح خريطة سوريا خضرا</a> · <a href="https://syriakhadra.github.io/syria-khadra/">زر موقعنا</a></div>
+  <div class="cta"><b>هل تريد أن تزرع معنا؟</b><br>نبني فريق متطوعين لسوريا خضرا. <a href="https://forms.gle/Y8gkvvvAWYb16x1y7" target="_blank" rel="noopener">انضم إلينا</a></div>
   <div class="follow"><b>تابعنا</b><div><a class="btn s" href="https://www.instagram.com/syriakhadra/" target="_blank" rel="noopener">إنستغرام</a><a class="btn s" href="https://x.com/syriakhadra" target="_blank" rel="noopener">X (تويتر)</a><a class="btn s" href="https://www.facebook.com/profile.php?id=61596966072990" target="_blank" rel="noopener">فيسبوك</a></div></div>
   <p class="beta">نسخة تجريبية.</p>`;
   document.getElementById('again').onclick=()=>{deck=pick();i=0;score=0;answers=[];show()};
